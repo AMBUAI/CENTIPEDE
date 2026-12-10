@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#072719" />
+  <!-- Pixelated green centipede head icon -->
+  <rect x="3" y="1" width="3" height="2" fill="#f97316" />
+  <rect x="10" y="1" width="3" height="2" fill="#f97316" />
+  <rect x="2" y="3" width="12" height="11" fill="#052e16" />
+  <rect x="3" y="4" width="10" height="9" fill="#22c55e" />
+  <rect x="4" y="4" width="8" height="3" fill="#4ade80" />
+  <!-- Crimson eyes -->
+  <rect x="4" y="6" width="3" height="3" fill="#dc2626" />
+  <rect x="9" y="6" width="3" height="3" fill="#dc2626" />
+  <rect x="4" y="6" width="1" height="1" fill="#fca5a5" />
+  <rect x="9" y="6" width="1" height="1" fill="#fca5a5" />
+  <!-- Fangs -->
+  <rect x="4" y="10" width="8" height="3" fill="#090b10" />
+  <rect x="5" y="10" width="2" height="2" fill="#ffffff" />
+  <rect x="9" y="10" width="2" height="2" fill="#ffffff" />
+</svg>

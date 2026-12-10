@@ -131,12 +131,19 @@ export default function App() {
         const engine = engineRef.current;
         if (engine && engine.screen === 'PLAYING') {
           e.preventDefault();
+          if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+          }
           handleShootStart();
         }
       }
     };
     const onKeyUp = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
+        const engine = engineRef.current;
+        if (engine && engine.screen === 'PLAYING') {
+          e.preventDefault();
+        }
         handleShootEnd();
       }
     };

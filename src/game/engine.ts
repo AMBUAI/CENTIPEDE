@@ -315,7 +315,7 @@ export class CentipideGameEngine {
   }
 
   public update(rawDt: number): void {
-    const dt = Math.min(rawDt, 0.05);
+    const dt = Math.max(0, Math.min(rawDt, 0.05));
     this.elapsedTime += dt;
 
     if (this.screen === 'TITLE_MENU') {

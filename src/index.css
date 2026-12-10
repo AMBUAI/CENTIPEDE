@@ -108,9 +108,9 @@
 .stone-btn:active:not(:disabled) {
   transform: translateY(3px);
   box-shadow:
-    inset 2px 2px 0px #56617d,
-    inset -2px -2px 0px #1f2430,
-    0 1px 0 #11141c;
+    inset 2px 2px 0px #785e43,
+    inset -2px -2px 0px #2a2016,
+    0 1px 0 #140e09;
 }
 
 .emerald-gem-btn {
