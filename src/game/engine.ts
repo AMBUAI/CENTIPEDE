@@ -741,20 +741,6 @@ export class CentipideGameEngine {
     soundEngine.playGameOver();
   }
 
-  private triggerVictory(): void {
-    this.screen = 'VICTORY';
-    this.score += 500;
-    if (this.score > this.bestScore) {
-      this.bestScore = this.score;
-      try {
-        localStorage.setItem(BEST_SCORE_STORAGE_KEY, String(this.bestScore));
-      } catch {
-        // ignore
-      }
-    }
-    soundEngine.playVictory();
-  }
-
   public render(ctx: CanvasRenderingContext2D): void {
     ctx.imageSmoothingEnabled = false;
 

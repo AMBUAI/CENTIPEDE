@@ -3,7 +3,6 @@ interface GameOverModalProps {
   score: number;
   bestScore: number;
   segmentsDestroyed: number;
-  totalSegments: number;
   onPlayAgain: () => void;
   onMainMenu: () => void;
 }
@@ -13,7 +12,6 @@ export function GameOverModal({
   score,
   bestScore,
   segmentsDestroyed,
-  totalSegments,
   onPlayAgain,
   onMainMenu,
 }: GameOverModalProps) {

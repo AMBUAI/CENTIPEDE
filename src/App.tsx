@@ -167,6 +167,7 @@ export default function App() {
 
     const updateSize = () => {
       const rect = wrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
       const availW = Math.max(100, rect.width - 4);
       const availH = Math.max(100, rect.height - 4);
       const scale = Math.min(availW / CANVAS_WIDTH, availH / CANVAS_HEIGHT);
@@ -433,7 +434,6 @@ export default function App() {
             score={snapshot.score}
             bestScore={snapshot.bestScore}
             segmentsDestroyed={snapshot.segmentsDestroyed}
-            totalSegments={snapshot.totalSegments}
             onPlayAgain={handleStartGame}
             onMainMenu={handleReturnToMenu}
           />
