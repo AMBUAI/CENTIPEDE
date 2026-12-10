@@ -32,10 +32,42 @@ function loadSettings(): GameSettings {
   };
 }
 
+function PixelFullscreenIcon({ active }: { active: boolean }) {
+  if (active) {
+    // Crisp 16-bit inward-arrows exit-fullscreen icon
+    return (
+      <svg viewBox="0 0 12 12" className="w-3.5 h-3.5 pixelated" shapeRendering="crispEdges">
+        <rect x="3" y="1" width="2" height="4" fill="currentColor" />
+        <rect x="1" y="3" width="4" height="2" fill="currentColor" />
+        <rect x="7" y="1" width="2" height="4" fill="currentColor" />
+        <rect x="7" y="3" width="4" height="2" fill="currentColor" />
+        <rect x="3" y="7" width="2" height="4" fill="currentColor" />
+        <rect x="1" y="7" width="4" height="2" fill="currentColor" />
+        <rect x="7" y="7" width="2" height="4" fill="currentColor" />
+        <rect x="7" y="7" width="4" height="2" fill="currentColor" />
+      </svg>
+    );
+  }
+  // Crisp 16-bit outward-corners enter-fullscreen icon
+  return (
+    <svg viewBox="0 0 12 12" className="w-3.5 h-3.5 pixelated" shapeRendering="crispEdges">
+      <rect x="1" y="1" width="4" height="2" fill="currentColor" />
+      <rect x="1" y="1" width="2" height="4" fill="currentColor" />
+      <rect x="7" y="1" width="4" height="2" fill="currentColor" />
+      <rect x="9" y="1" width="2" height="4" fill="currentColor" />
+      <rect x="1" y="9" width="4" height="2" fill="currentColor" />
+      <rect x="1" y="7" width="2" height="4" fill="currentColor" />
+      <rect x="7" y="9" width="4" height="2" fill="currentColor" />
+      <rect x="9" y="7" width="2" height="4" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [showInstructions, setShowInstructions] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const playfieldWrapRef = useRef<HTMLDivElement | null>(null);
@@ -122,6 +154,49 @@ export default function App() {
     if (!engine.isFiring) return;
     engine.setFiring(false);
     setSnapshot(engine.getSnapshot());
+  }, []);
+
+  const handleToggleFullscreen = useCallback(async () => {
+    soundEngine.unlock();
+    soundEngine.playUiClick();
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const rootEl = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+
+    try {
+      const currentFs = doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+      if (currentFs) {
+        if (doc.exitFullscreen) {
+          await doc.exitFullscreen();
+        } else if (doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen();
+        }
+      } else if (rootEl.requestFullscreen) {
+        await rootEl.requestFullscreen();
+      } else if (rootEl.webkitRequestFullscreen) {
+        await rootEl.webkitRequestFullscreen();
+      }
+    } catch {
+      // Ignore if fullscreen is blocked by browser or iframe policy
+    }
+  }, []);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      setIsFullscreen(Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement));
+    };
+    syncFullscreen();
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen);
+    };
   }, []);
 
   // Optional Spacebar hold support on desktop keyboards + blur safety release
@@ -295,7 +370,11 @@ export default function App() {
   return (
     <main className="h-dvh w-full bg-[#090b10] flex items-center justify-center p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:p-2 overflow-hidden">
       {/* Portrait Nokia Diamond Rush Handheld Frame */}
-      <div className="w-full max-w-[430px] h-full max-h-full sm:max-h-[840px] stone-panel p-1.5 flex flex-col gap-1 relative overflow-hidden">
+      <div
+        className={`w-full max-w-[430px] h-full max-h-full ${
+          isFullscreen ? 'sm:max-h-full' : 'sm:max-h-[840px]'
+        } stone-panel p-1.5 flex flex-col gap-1 relative overflow-hidden`}
+      >
         {/* Top Riveted Steel Arcade HUD Bar (Diamond Rush Style) */}
         <header className="w-full steel-hud-bar px-2 py-1 flex items-center justify-between gap-2 shrink-0 relative">
           <div className="flex items-center gap-3 min-w-0">
@@ -346,6 +425,19 @@ export default function App() {
               className="px-2 py-1 stone-btn font-pixel-display text-[10px] cursor-pointer whitespace-nowrap"
             >
               SET
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleFullscreen}
+              aria-label={isFullscreen ? 'Exit full screen' : 'Enter full screen'}
+              aria-pressed={isFullscreen}
+              title={isFullscreen ? 'Exit Full Screen' : 'Full Screen'}
+              className={`p-1.5 flex items-center justify-center cursor-pointer ${
+                isFullscreen ? 'gold-btn' : 'stone-btn text-[#f4efe0]'
+              }`}
+            >
+              <PixelFullscreenIcon active={isFullscreen} />
             </button>
           </div>
         </header>
