@@ -1,0 +1,6 @@
+{
+  "name": "CENTIPIDE",
+  "description": "Retro 16-bit pixel-art top-down arcade survival shooter inspired by classic Nokia mobile games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

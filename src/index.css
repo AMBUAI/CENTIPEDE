@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Silkscreen', monospace;
+    --font-body: 'Pixelify Sans', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-body);
+    background-color: #0b0d13;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-pixel-display {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-pixel-body {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Nokia Diamond Rush inspired 16-bit Angkor temple stone bevel borders */
+.stone-panel {
+  background-color: #2f281c;
+  border: 3px solid #100c07;
+  box-shadow:
+    inset 3px 3px 0px #6e5f3d,
+    inset -3px -3px 0px #1b160e,
+    0 6px 0 #090b09;
+}
+
+.stone-inset {
+  background-color: #073624;
+  border: 2px solid #091811;
+  box-shadow:
+    inset 2px 2px 0px #041c13,
+    inset -2px -2px 0px #1e4d37;
+}
+
+/* Brushed steel riveted bars matching Diamond Rush top & bottom HUD panels */
+.steel-hud-bar {
+  background-color: #374151;
+  border: 3px solid #090b10;
+  box-shadow:
+    inset 0 2px 0 #64748b,
+    inset 0 -3px 0 #1e293b;
+}
+
+.gold-btn {
+  background-color: #d98a18;
+  color: #1c1003;
+  border: 3px solid #140b02;
+  box-shadow:
+    inset 3px 3px 0px #fcd34d,
+    inset -3px -3px 0px #92400e,
+    0 4px 0 #140b02;
+  transition: transform 80ms steps(2);
+}
+
+.gold-btn:hover:not(:disabled) {
+  background-color: #ea9c24;
+}
+
+.gold-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0px #fcd34d,
+    inset -2px -2px 0px #92400e,
+    0 1px 0 #140b02;
+}
+
+.stone-btn {
+  background-color: #4d3c2b;
+  color: #f4efe0;
+  border: 3px solid #140e09;
+  box-shadow:
+    inset 2px 2px 0px #785e43,
+    inset -2px -2px 0px #2a2016,
+    0 4px 0 #140e09;
+  transition: transform 80ms steps(2);
+}
+
+.stone-btn:hover:not(:disabled) {
+  background-color: #5c4834;
+}
+
+.stone-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0px #56617d,
+    inset -2px -2px 0px #1f2430,
+    0 1px 0 #11141c;
+}
+
+.emerald-gem-btn {
+  background-color: #15803d;
+  color: #ecfdf5;
+  border: 3px solid #052e16;
+  box-shadow:
+    inset 3px 3px 0px #4ade80,
+    inset -3px -3px 0px #14532d,
+    0 4px 0 #052e16;
+  transition: transform 80ms steps(2);
+}
+
+.emerald-gem-btn:hover:not(:disabled) {
+  background-color: #16a34a;
+}
+
+.emerald-gem-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0px #4ade80,
+    inset -2px -2px 0px #14532d,
+    0 1px 0 #052e16;
+}
